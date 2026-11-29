@@ -23,6 +23,11 @@ vertes). Windows et Linux utilisés en vrai ; la mise à jour intégrée fonctio
   puis pages publiques (releases/latest, releases.atom, expanded_assets) ; cache 10 min. Secours essayé en
   vrai sur PHD2, ASCOM, GraXpert, Martinet, Coupole.
 
+- 0.6.14 (29/11) : sur alert-bay, Coupole et Perce-Neige « son updater ne trouve pas de mise à jour
+  applicable » = l'updater de l'appli prend lui aussi le 403 de l'API. Martinet lui passe la Release
+  (MARTINET_RELEASE), servie seulement sur 403/429. Essayé : Coupole 0.9.3 → 0.12.1, Perce-Neige 1.77.2 → 1.83.0.
+  Reste : la mise à jour de Martinet lui-même passe encore par l'API (updater.py commun du kit).
+
 **PAS encore vérifié**
 - Linux : un passage AVEC des paquets à installer une fois la règle polkit posée (attendu : au plus une
   demande de mot de passe, celle du ménage).

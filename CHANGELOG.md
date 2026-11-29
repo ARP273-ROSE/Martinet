@@ -1,5 +1,10 @@
 # Journal des versions / Changelog
 
+### 0.6.14
+
+- Vos applications : « son updater ne trouve pas de mise à jour applicable » alors qu'une version plus récente existe. L'updater de l'application interroge l'API de GitHub, qui refuse au-delà de 60 demandes par heure et par adresse (fréquent derrière un VPN). Martinet lui donne désormais la Release qu'il a lue lui-même sur les pages publiques de github.com. L'updater n'utilise cette réponse que si l'API refuse, et garde toutes ses vérifications (hôtes GitHub, SHA256SUMS, signature). Essayé avec Coupole 0.9.3 → 0.12.1 et Perce-Neige 1.77.2 → 1.83.0.
+- Your applications: “its updater finds no applicable update” while a newer version exists. The application's updater queries the GitHub API, which refuses beyond 60 requests per hour per address (common behind a VPN). Martinet now hands it the Release it read itself from the public github.com pages. The updater uses this answer only when the API refuses, and keeps all its checks (GitHub hosts, SHA256SUMS, signature).
+
 ### 0.6.13
 
 - Page « Hors winget » : fini les « HTTP Error 403: rate limit exceeded ». Sans compte, l'API de GitHub n'accepte que 60 demandes par heure et par adresse, et derrière un VPN cette adresse est partagée. Quand l'API refuse, Martinet lit les pages publiques de github.com (dernière version, flux des versions, fichiers joints), qui ne sont pas comptées. Un résultat est gardé 10 minutes, donc « Vérifier » deux fois de suite ne refait pas les demandes. Même chose pour les applications du kit sous Linux. Une variable GITHUB_TOKEN est utilisée si elle existe.

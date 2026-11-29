@@ -20,10 +20,24 @@ from .linux_applis import Appli
 
 # lancé par le Python de l'application, depuis son dossier app\
 SCRIPT_MAJ = r"""
-import sys, pathlib
+import io, os, sys, pathlib, urllib.error
 app = pathlib.Path.cwd()
 sys.path.insert(0, str(app))
 import updater
+# Réponse de secours fournie par Martinet (lue sur les pages publiques de github.com) :
+# servie seulement si l'API refuse (403/429, limite de 60 demandes/heure par adresse).
+secours = os.environ.get("MARTINET_RELEASE", "")
+if secours and hasattr(updater, "_open") and hasattr(updater, "API_LATEST"):
+    _ouvrir = updater._open
+    def _open(url):
+        try:
+            return _ouvrir(url)
+        except urllib.error.HTTPError as e:
+            if url != updater.API_LATEST or e.code not in (403, 429):
+                raise
+            print("API GitHub limitée : réponse lue sur github.com")
+            return io.BytesIO(secours.encode("utf-8"))
+    updater._open = _open
 version = (app / sys.argv[1]).read_text(encoding="utf-8").strip()
 info = updater.check(version)
 if not info:
@@ -88,6 +102,17 @@ def en_marche(dossier: str) -> bool:
         return False
 
 
+def _secours(depot: str) -> dict | None:
+    """Dernière Release vue par Martinet (API ou pages publiques), pour l'updater de
+    l'application quand l'API GitHub lui refuse la sienne."""
+    from . import github
+    try:
+        rel = github.derniere_release(depot) if depot else None
+    except Exception:                         # noqa: BLE001 — l'updater essaiera seul
+        rel = None
+    return {"MARTINET_RELEASE": json.dumps(rel)} if rel else None
+
+
 def mettre_a_jour(a: Appli, journal=None, annulation=None) -> tuple[bool, str]:
     """Lance l'updater de l'application avec son propre Python."""
     from .i18n import tr
@@ -102,6 +127,7 @@ def mettre_a_jour(a: Appli, journal=None, annulation=None) -> tuple[bool, str]:
             journal(ligne)
     code, sortie = systeme.executer_flux([str(python), "-I", "-c", SCRIPT_MAJ, a.archive or "VERSION"],
                                          lisible, annulation, timeout=1800,
+                                         env=_secours(a.depot),
                                          cwd=str(Path(a.dossier) / "app"))
     if code == 0 and "MARTINET:OK" in sortie:
         return True, ""

@@ -654,3 +654,15 @@ def test_carte_amd_sans_droits_admin():
     from martinet import sources
     assert sources.url_amd(cartes[0].nom, cartes[0].processeur).endswith(
         "processors/ryzen/ryzen-7000-series/amd-ryzen-9-7940hs.html")
+
+
+def test_updater_d_une_appli_recoit_la_release_de_secours(monkeypatch):
+    """L'updater d'une appli du kit, refusé par l'API, reçoit la Release lue par Martinet."""
+    from martinet import github, windows_applis
+    rel = {"tag_name": "v1.2.0", "assets": [{"name": "x-app-1.2.0.zip",
+                                             "browser_download_url": "https://github.com/a/b/x.zip"}]}
+    monkeypatch.setattr(github, "derniere_release", lambda depot, exclure_tag="": rel)
+    env = windows_applis._secours("a/b")
+    assert json.loads(env["MARTINET_RELEASE"]) == rel
+    assert windows_applis._secours("") is None
+    assert "MARTINET_RELEASE" in windows_applis.SCRIPT_MAJ and "(403, 429)" in windows_applis.SCRIPT_MAJ

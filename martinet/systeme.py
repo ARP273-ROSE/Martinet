@@ -293,10 +293,17 @@ def en_liste(valeur) -> list:
 
 
 # ---------------------------------------------------------------- réseau
+def ouvrir(requete, timeout: float):
+    """urlopen avec la cascade de certificats du kit (magasin du système sans ses
+    périmés, puis racines livrées avec Martinet) ; jamais sans vérification."""
+    from reporting import ouvrir_url
+    return ouvrir_url(requete, timeout=timeout)
+
+
 def telecharger_texte(url: str, timeout: float = 20) -> str:
     req = urllib.request.Request(url, headers={"User-Agent": AGENT,
                                                "Accept": "application/json, text/html;q=0.9, */*;q=0.5"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
+    with ouvrir(req, timeout) as r:
         return _decoder(r.read())
 
 
@@ -345,7 +352,7 @@ def telecharger_fichier(url: str, destination: Path, progression=None,
         # sans page d'origine, AMD renvoie vers une page « téléchargement incomplet »
         entetes["Referer"] = "https://www.amd.com/"
     req = urllib.request.Request(url, headers=entetes)
-    with urllib.request.urlopen(req, timeout=60) as r, open(partiel, "wb") as f:
+    with ouvrir(req, 60) as r, open(partiel, "wb") as f:
         if "text/html" in (r.headers.get("Content-Type") or "").lower():
             raise ValueError(f"page web reçue au lieu de l'installeur : {r.geturl()[:120]}")
         total = int(r.headers.get("Content-Length") or 0)

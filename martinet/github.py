@@ -39,7 +39,7 @@ def _ouvrir(url: str, timeout: float, api: bool = False):
         jeton = os.environ.get("GITHUB_TOKEN", "").strip()
         if jeton:
             entetes["Authorization"] = f"Bearer {jeton}"
-    return urllib.request.urlopen(urllib.request.Request(url, headers=entetes), timeout=timeout)
+    return systeme.ouvrir(urllib.request.Request(url, headers=entetes), timeout)
 
 
 def _texte(url: str, timeout: float) -> tuple[str, str]:

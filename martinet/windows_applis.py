@@ -40,6 +40,10 @@ if secours and hasattr(updater, "_open") and hasattr(updater, "API_LATEST"):
     updater._open = _open
 version = (app / sys.argv[1]).read_text(encoding="utf-8").strip()
 info = updater.check(version)
+erreur = getattr(updater, "DERNIERE_ERREUR", "")      # absent des updaters plus anciens
+if not info and erreur:
+    print("MARTINET:NON_VERIFIE " + erreur.replace("\n", " "))
+    sys.exit(4)
 if not info:
     print("MARTINET:RIEN")
     sys.exit(3)
@@ -133,5 +137,8 @@ def mettre_a_jour(a: Appli, journal=None, annulation=None) -> tuple[bool, str]:
         return True, ""
     if code == 3:
         return False, tr("win.applis.rien")
+    if code == 4:                             # GitHub non joint : pas « rien à installer »
+        detail = sortie.partition("MARTINET:NON_VERIFIE ")[2].strip().splitlines()
+        return False, tr("win.applis.non_verifie", erreur=detail[0][:200] if detail else "")
     lignes = [l for l in sortie.strip().splitlines() if l.strip()]
     return False, (lignes[-1][:200] if lignes else f"code {code}")

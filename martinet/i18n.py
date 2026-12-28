@@ -567,6 +567,8 @@ TEXTES: dict[str, dict[str, str]] = {
     "journal.second_essai": {"fr": "Second essai, réseau revenu : {nom}", "en": "Second attempt, network back: {nom}"},
     "journal.defender_inactif": {"fr": "Microsoft Defender n'est pas actif (autre antivirus, ou désactivé) : pas de signatures à mettre à jour.", "en": "Microsoft Defender is not running (another antivirus, or disabled): no signatures to update."},
     "resume.applis": {"fr": "Vos applications : {ok} sur {n} mises à jour.", "en": "Your apps: {ok} of {n} updated."},
+    "win.applis.non_verifie": {"fr": "son updater n'a pas pu vérifier s'il existe une nouvelle version : {erreur}",
+                               "en": "its updater could not check for a new version: {erreur}"},
     "win.applis.rien": {"fr": "son updater ne trouve pas de mise à jour applicable", "en": "its updater finds no applicable update"},
     "tout.applis": {"fr": "• mettre à jour {n} de vos applications par leur propre mise à jour : {liste} (une application ouverte est laissée de côté)", "en": "• update {n} of your apps through their own updater: {liste} (an open app is skipped)"},
     "wu.telechargement": {"fr": "Téléchargement des mises à jour Windows…", "en": "Downloading Windows updates…"},
@@ -651,6 +653,9 @@ TEXTES: dict[str, dict[str, str]] = {
     "maj.dispo": {"fr": "La version {nouvelle} est disponible (vous avez la {version}).",
                   "en": "Version {nouvelle} is available (you have {version})."},
     "maj.installer": {"fr": "Installer maintenant", "en": "Install now"},
+    "maj.non_verifiee": {
+        "fr": "Impossible de vérifier s'il existe une version plus récente que Martinet {version}.\n\nVérifiez votre connexion, ou ouvrez la page de téléchargement.",
+        "en": "Could not check for a version newer than Martinet {version}.\n\nCheck your connection, or open the download page."},
     "maj.page": {"fr": "Ouvrir la page", "en": "Open the page"},
     "maj.plus_tard": {"fr": "Plus tard", "en": "Later"},
     "maj.telechargement": {"fr": "Téléchargement de la mise à jour…", "en": "Downloading the update…"},

@@ -1,5 +1,10 @@
 # Journal des versions / Changelog
 
+### 0.6.15
+
+- Mises à jour bloquées sur certains Windows : un vieux certificat périmé du magasin de Windows faisait échouer la recherche, et l'application se disait « à jour ». Les certificats périmés sont écartés, des racines de secours sont livrées avec l'application (la vérification reste toujours active), et un échec s'affiche « Impossible de vérifier », avec un bouton vers la page de téléchargement. Si ton ancienne version ne propose rien, installe celle-ci une fois à la main.
+- Updates blocked on some Windows PCs: an old expired certificate in the Windows store made the check fail, and the application reported it was “up to date”. Expired certificates are now set aside, backup roots ship with the application (verification always stays on), and a failure says “Could not check”, with a button to the download page. If your old version offers nothing, install this one once by hand.
+
 ### 0.6.14
 
 - Vos applications : « son updater ne trouve pas de mise à jour applicable » alors qu'une version plus récente existe. L'updater de l'application interroge l'API de GitHub, qui refuse au-delà de 60 demandes par heure et par adresse (fréquent derrière un VPN). Martinet lui donne désormais la Release qu'il a lue lui-même sur les pages publiques de github.com. L'updater n'utilise cette réponse que si l'API refuse, et garde toutes ses vérifications (hôtes GitHub, SHA256SUMS, signature). Essayé avec Coupole 0.9.3 → 0.12.1 et Perce-Neige 1.77.2 → 1.83.0.
